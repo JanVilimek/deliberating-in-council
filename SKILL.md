@@ -1,16 +1,17 @@
 ---
 name: deliberating-in-council
 description: >-
-  Runs a multi-agent council for high-stakes work: seats answer independently,
-  challenge each other, then hand you a decision package (verdict, keep-list,
-  ranked fixes, dissent). Covers full councils, adversarial pairs, research
-  panels, and measurement-only paired evals. Use when the user asks for a
-  council, deliberation, multi-agent review, panel review, triangulation,
-  Delphi-like rounds, measuring whether a change helped, or invokes
-  /deliberating-in-council with compact flags (+inn +web -f -r -m -e -measure).
-  Not for solo single-reviewer audits of one skill package - those stay in
-  sibling authoring-skills Audit when that sibling is present; if the sibling
-  is absent, this council still runs.
+  Runs a multi-agent council for contested decisions of any kind - strategy,
+  research, policy, architecture, reviews, tradeoffs, ship calls, and more.
+  Seats answer independently, challenge each other, then hand you a decision
+  package (verdict, keep-list, ranked actions, dissent). Covers full councils,
+  adversarial pairs, research panels, and measurement-only paired evals. Use
+  when the user asks for a council, deliberation, multi-agent review, panel
+  review, triangulation, Delphi-like rounds, measuring whether a change helped,
+  or invokes /deliberating-in-council with compact flags (+inn +web -f -r -m -e
+  -measure). Not for solo single-reviewer audits of one skill package - those
+  stay in sibling authoring-skills Audit when that sibling is present; if the
+  sibling is absent, this council still runs.
 
 license: MIT
 metadata:
@@ -24,10 +25,10 @@ metadata:
 
 One confident pass is fast. It also hides the fight you needed.
 
-This skill runs a council: seats answer blind, then challenge each other, then
-you get a decision package for Monday - keep-list, ranked fixes, dissent left
-visible. Prefer ADD over delete. Default spine: independent first, then
-cross-validate, then ranked consensus.
+This skill runs a council for contested work of any kind - not only shipping.
+Seats answer blind, then challenge each other, then you get a decision package:
+keep-list, ranked actions, dissent left visible. Prefer ADD over delete.
+Default spine: independent first, then cross-validate, then ranked consensus.
 
 **Hard rules (universal):**
 1. Dash ban (package-maintainer scope): No em dash (U+2014) or en dash
