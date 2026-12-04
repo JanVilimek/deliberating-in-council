@@ -1,7 +1,7 @@
-# Compact launch flags (chat / CLI-shaped)
+# Compact launch flags
 
-Parse these when the user invokes this skill with short flags. Expand into
-canonical Frame knobs before Triage. Unknown flags: ask once, do not invent.
+Short flags for chat. Expand them into Frame knobs before Triage. Unknown
+flag: ask once; do not invent meaning.
 
 **Dash rule:** one ASCII hyphen only (`-measure`). Do not require GNU-style
 double hyphens. If the user types `--measure`, treat it as an alias of
@@ -88,7 +88,7 @@ Always keep an internal full decision package for gates. Compact only changes
 | `+inn` | `+innovate` | Seat Innovator; Frame treated as option-expansion / redesign |
 | `-inn` | `-innovate` | Alias for `+inn` / `+innovate` (accepted; prefer `+`) |
 | `-no-inn` | `-no-innovate` | Innovator N/A (incremental-fix seating rules apply) |
-| `+human` | `+human-gate` | Pause after consensus; show **Ke zvážení**; wait for human reply. Detail: [human-gate.md](human-gate.md) |
+| `+human` | `+human-gate` | Pause after consensus; show **For you to consider**; wait for human reply. Detail: [human-gate.md](human-gate.md) |
 | `-human-scale` | | Likert **1-10** on several questions (implies `+human`). Default 4 questions |
 | `-q N` | | With `-human-scale`: number of questions (2-7, default 4) |
 | `-human-other` | | Confirmer must be a named human who is not the requester and not the Chair |

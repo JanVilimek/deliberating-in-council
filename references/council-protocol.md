@@ -1,5 +1,7 @@
 # Council protocol (detail)
 
+Step-by-step mechanics behind `SKILL.md`. Load when the mode matrix says so.
+
 ## Contents
 - Design goals
 - Step-by-step
@@ -10,7 +12,7 @@
 
 ## Design goals
 
-Synthesize practices with measured or widely replicated protocols:
+Borrowed from measured or widely replicated protocols:
 
 1. **Independent first** (MoA layer-1 proposers; Du multiagent debate; CollabEval
    Phase 1; Karpathy-style council Stage 1). Prevents anchoring.
@@ -330,8 +332,8 @@ Escalate to the user when:
   Full", or Chair proposes force-approve as loop EXIT (forbidden).
 - For skill artefacts only: overlap makes Create vs Improve unclear.
 - **`+human` consider gate:** after consensus (and measure/harm when run),
-  print **Ke zvážení** in plain language and **stop** until the human answers
-  `schvaluji` / `neschvaluji` (or approve / reject). Do not apply edits or
+  print **For you to consider** in plain language and **stop** until the human answers
+  `approve` / `reject`. Do not apply edits or
   treat approve-class as ship authority while the gate is `pending`. Detail:
   [human-gate.md](human-gate.md). Soft-ask once to enable `+human` when both
   harm and irreversible ship are in play and the flag was omitted.

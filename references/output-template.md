@@ -1,7 +1,7 @@
 # Council report template
 
-Copy into the final report. Omit Independent / Cross-validation sections when
-mode is Measurement-only (replace with the metrics sheet).
+Paste into the final report. In Measurement-only, skip Independent /
+Cross-validation and put the metrics sheet there instead.
 
 ```markdown
 # Council report: <topic>

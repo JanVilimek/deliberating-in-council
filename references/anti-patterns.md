@@ -1,14 +1,16 @@
 # Anti-patterns
 
+Ways councils quietly lie to themselves. Read at **Consensus** before locking
+P0, and again on the ship checklist.
+
 ## Contents
 - Process failures
 - Synthesis failures
 - Skill-specific failures
 - Measurement theater
 
-Consult this file at **Consensus** (before locking P0) and when filling the
-Ship checklist. Mode load matrix: Full and Adversarial open it by default;
-Research opens on demand; Measurement-only opens the Measurement theater table.
+Full and Adversarial open this by default. Research opens on demand.
+Measurement-only needs the Measurement theater table.
 
 ## Process failures
 
@@ -74,7 +76,7 @@ default spine of this council skill.
 | Ignoring harm P0 | Weaponized or unsafe skills | Blocking harm vote → user gate |
 | Embedding sibling skill bodies | Token waste; drift | Link optionally; never paste bodies |
 | Hard-wiring handoff → authoring-skills | Wrong default; skill-routes every task | Emit decision package; sibling authoring tip only if present and asked |
-| Solo skill oponentura routed here | Extra ceremony for one reviewer | Solo skill audit → sibling `authoring-skills` Audit if present; multi-member rada (any topic) → this skill |
+| Solo skill audit routed here | Extra ceremony for one reviewer | Solo skill audit → sibling `authoring-skills` Audit if present; multi-member panel (any topic) → this skill |
 | Forcing a fixed author email on every consumer | Binds all users to one identity | Consumer/org git identity by default; package credit ≠ consumer identity |
 | Missing challenge ledger on approve | Fake challenge; gates pass without attack trail | Ledger owner Skeptic/Red or Chair fallback; missing fails approve / approve-with-fixes |
 | Vendor brand names in skill text | Non-portable skills | Vendor-neutral wording |

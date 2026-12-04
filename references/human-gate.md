@@ -1,9 +1,8 @@
 # Human consider gate (`+human`)
 
-Optional mid-handoff checkpoint. The council pauses after consensus (and after
-measurement/harm when those ran), **before** applying edits or treating an
-approve-class lock as authority to act. A human answers in plain language.
-The council continues only after that answer.
+Optional pause after consensus (and after measurement/harm when those ran),
+**before** applying edits or treating an approve-class lock as authority to act.
+A human answers in plain language. The council continues only after that answer.
 
 ## When it fires
 
@@ -19,53 +18,50 @@ revise / abandon is treated as executed.
 
 | Flag | Mode |
 |------|------|
-| `+human` (alone) | Binary: `schvaluji` / `neschvaluji` |
+| `+human` (alone) | Binary: `approve` / `reject` |
 | `+human -human-scale` | Scale **1-10** on **several questions** (default) |
 | `+human -human-scale -q N` | Scale mode with **N** questions (clamp 2-7; default **4**) |
 
 `-human-scale` implies `+human` if `+human` was omitted (record both).
 
-English aliases for binary: `approve` / `reject`. Czech preferred when the
-user writes Czech.
-
 ## Binary shape (`+human` without scale)
 
 ```text
-## Ke zvážení (Human consider)
-- O čem rozhoduješ: <1 věta, bez žargonu>
-- Doporučení rady: <approve | approve-with-fixes | revise | abandon | defer>
-- Proč (1-2 věty): <důvod>
-- Když schválíš: <co rada udělá dál>
-- Když neschválíš: <co se stane>
-- Riziko: <harm / irreversible / none>
-- P0 blokace: <one-liner nebo none>
+## For you to consider
+- Decision: <one plain sentence>
+- Council recommendation: <approve | approve-with-fixes | revise | abandon | defer>
+- Why (1-2 sentences): <reason>
+- If you approve: <what happens next>
+- If you reject: <what happens instead>
+- Risk: <harm / irreversible / none>
+- P0 blocker: <one-liner or none>
 
-Odpověz: schvaluji | neschvaluji
-(volitelně důvod v uvozovkách)
+Reply: approve | reject
+(optional reason in quotes)
 ```
 
 ## Scale shape (`-human-scale`)
 
 Ask **N** short questions (default 4). Each answer is an integer **1-10**
-(1 = vůbec nesouhlasím, 10 = plně souhlasím). One optional free-text line.
+(1 = strongly disagree, 10 = strongly agree). One optional free-text line.
 
 Default question set (Chair may retarget wording to the Frame; keep the
 **ids** Q1-Q4 stable when using the default set):
 
 ```text
-## Ke zvážení (1-10)
-- O čem rozhoduješ: <1 věta>
-- Doporučení rady: <verdict>
-- Když průměr >= 7 a žádné Qi <= 3: <co rada udělá>
-- Když ne: <stop apply / revise / zeptá se znovu>
+## For you to consider (1-10)
+- Decision: <one sentence>
+- Council recommendation: <verdict>
+- If mean >= 7 and no Qi <= 3: <what the council will do>
+- Otherwise: <stop apply / revise / ask again>
 
-Ohodnoť 1-10 (napiš třeba: Q1:8 Q2:6 Q3:9 Q4:7):
-- Q1 Rozumím tomu, o čem se rozhoduje.
-- Q2 Souhlasím s doporučením rady.
-- Q3 Rizika mi přijdou přijatelná.
-- Q4 Chci, aby rada teď pokračovala (apply / lock).
+Score 1-10 (e.g. Q1:8 Q2:6 Q3:9 Q4:7):
+- Q1 I understand what is being decided.
+- Q2 I agree with the council recommendation.
+- Q3 The risks look acceptable to me.
+- Q4 I want the council to continue now (apply / lock).
 
-Volitelně: důvod "..."
+Optional reason: "..."
 ```
 
 Custom questions: allowed when Frame needs them. Still 2-7 items, each one
@@ -81,8 +77,8 @@ Short advice). Then **stop** and wait.
 
 | Human reply | Council continues |
 |-------------|-------------------|
-| `schvaluji` / `approve` | Resume Executor: apply agreed P0s if any; lock stated verdict; `Human gate: approved` (quoted) |
-| `neschvaluji` / `reject` | Do **not** apply. Prefer `revise` or advice-only; `Human gate: rejected` (quoted); ask once for new direction if needed |
+| `approve` | Resume Executor: apply agreed P0s if any; lock stated verdict; `Human gate: approved` (quoted) |
+| `reject` | Do **not** apply. Prefer `revise` or advice-only; `Human gate: rejected` (quoted); ask once for new direction if needed |
 | Unclear | Ask once. Do not guess |
 
 ### Scale (1-10)
@@ -91,12 +87,12 @@ Parse integers per `Qi`. Missing scores: ask once to fill. Non-integers: ask onc
 
 | Rule | Continue as |
 |------|-------------|
-| **Mean >= 7** and **every Qi >= 4** and **Q4 >= 7** (when Q4 = continue/apply) | Same as `schvaluji` |
-| **Any Qi <= 3** or **Q4 <= 4** | Same as `neschvaluji` (do not apply) |
-| Otherwise (middle band) | Do **not** apply yet. Ask **one** clarifying question, or offer binary schvaluji/neschvaluji. Record `Human gate: pending-mid` with scores |
+| **Mean >= 7** and **every Qi >= 4** and **Q4 >= 7** (when Q4 = continue/apply) | Same as `approve` |
+| **Any Qi <= 3** or **Q4 <= 4** | Same as `reject` (do not apply) |
+| Otherwise (middle band) | Do **not** apply yet. Ask **one** clarifying question, or offer binary approve/reject. Record `Human gate: pending-mid` with scores |
 
 If the question set has no Q4 continue item, use: mean >= 7 and min >= 4 →
-schvaluji; min <= 3 → neschvaluji; else middle band.
+approve; min <= 3 → reject; else middle band.
 
 Chair paraphrase of consent without a quote / without recorded scores fails
 the gate (same rule as waivers).
@@ -121,7 +117,7 @@ Record in the decision package:
 
 ## Relation to ethics / ship authority
 
-`+human` makes the package **advice until schvaluji** (or until scale rules
+`+human` makes the package **advice until approve** (or until scale rules
 pass). It does not by itself rewrite Decision gates in `SKILL.md`. Until a
 measured gate edit lands, treat `+human` / `-human-scale` as the operational
 human lock.

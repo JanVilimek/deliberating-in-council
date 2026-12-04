@@ -1,18 +1,17 @@
 ---
 name: deliberating-in-council
 description: >-
-  Runs multi-agent councils (independent passes, anonymized peer review,
-  ranked consensus) for any high-stakes task: decisions, reviews, plans,
-  tradeoffs, research panels, and contested artefacts. Covers research panels,
-  adversarial pairs, full 3+ member councils, and measurement-only evals with
-  pass rates, agreement, rubric scores, cost, latency, and harm checks. Use
-  when the user asks for a council, deliberation, multi-agent review,
-  triangulation, Delphi-like rounds, oponentura rady, rada agentu, deliberace,
-  panel oponentury, measuring whether a change helped, or invokes
+  Runs a multi-agent council for high-stakes work: seats answer independently,
+  challenge each other, then hand you a decision package (verdict, keep-list,
+  ranked fixes, dissent). Covers full councils, adversarial pairs, research
+  panels, and measurement-only paired evals. Use when the user asks for a
+  council, deliberation, multi-agent review, panel review, triangulation,
+  Delphi-like rounds, measuring whether a change helped, or invokes
   /deliberating-in-council with compact flags (+inn +web -f -r -m -e -measure).
   Not for solo single-reviewer audits of one skill package - those stay in
-  sibling authoring-skills Audit when that sibling is present and the artefact
-  is a skill; if the sibling is absent, this council still runs.
+  sibling authoring-skills Audit when that sibling is present; if the sibling
+  is absent, this council still runs.
+
 license: MIT
 metadata:
   author: Jan Vilímek
@@ -21,16 +20,14 @@ metadata:
 
 # Deliberating in Council
 
-**Author:** Jan Vilímek. Package credit only - not a consumer git identity.
+**Author:** Jan Vilímek
 
-**Status:** measured public-ready (paired Absolute Δ recorded privately;
-this release ships the runnable protocol only).
+One confident pass is fast. It also hides the fight you needed.
 
-Run structured multi-perspective deliberation instead of a single-pass opinion.
-Works for **any user** and **any** contested task (decisions, reviews, plans,
-tradeoffs, research, ship calls), not only skill packages and not tied to one
-person or org. Default protocol: **independent first, then cross-validate, then
-ranked consensus** (ADD over delete; always emit a keep-list).
+This skill runs a council: seats answer blind, then challenge each other, then
+you get a decision package for Monday - keep-list, ranked fixes, dissent left
+visible. Prefer ADD over delete. Default spine: independent first, then
+cross-validate, then ranked consensus.
 
 **Hard rules (universal):**
 1. Dash ban (package-maintainer scope): No em dash (U+2014) or en dash
@@ -52,8 +49,8 @@ concrete steps. Do **not** hard-wire handoff to a specific skill.
 package and the user wants agreed edits applied, they *may* use sibling
 `authoring-skills/` when that peer folder exists (Improve / Audit / Quick
 fix) - **never required**. Soft-fail / N/A if absent; council still runs.
-Solo skill audit / oponentura (one reviewer) → sibling Audit when present.
-Multi-member rada / panel oponentury on any topic → this skill.
+Solo skill audit (one reviewer) → sibling Audit when present.
+Multi-member review panel on any topic → this skill.
 
 Load detail only when needed (also see mode-scoped matrix below):
 - Protocol detail: [references/council-protocol.md](references/council-protocol.md)
@@ -78,7 +75,7 @@ when latency/cost budget forbids multi-pass work. Full gates:
 |------|------|---------|------|
 | **Research panel** | Survey options, synthesize evidence, design an approach/eval | 3 roles (Analyst, Skeptic, Executor) | Independent → peer notes → chair synthesis |
 | **Adversarial pair** | Stress-test a claim, PR, plan, or change | 2 (Proposer + Red team) | Independent → clash → keep/fix ranked list |
-| **Full council** | High-stakes ship, multi-member oponentura, conflicting advice | 3+ (diverse roles or models) | Full 7-step protocol below |
+| **Full council** | High-stakes ship, multi-member review panel, conflicting advice | 3+ (diverse roles or models) | Full 7-step protocol below |
 | **Measurement-only** | Prove whether a change helped | N/A as deliberators | Real paired procedure (no roleplay); see steps below |
 
 ### Effort select (pick with Mode, before Frame)
@@ -97,8 +94,8 @@ older footnotes elsewhere). Effort=`deep` → early-stop always ineligible.
 **Contested ship (operational test):** Treat as contested when any of:
 (1) Frame Stake=`high`; (2) safety-critical risk cells ≠ `"none"`;
 (3) ≥2 members disagree on ship class (`approve` vs `approve-with-fixes`
-alone trips this; also approve-class vs `revise`); (4) user asked oponentura /
-rada / panel on a ship decision. Else treat as uncontested for early-stop /
+alone trips this; also approve-class vs `revise`); (4) user asked for a review panel /
+council on a ship decision. Else treat as uncontested for early-stop /
 sidecar gates.
 
 Worked example for (3): A=`approve`, B=`approve-with-fixes` → contested ship
@@ -143,8 +140,8 @@ Also: `-a` adversarial, `-R` research, `-M` measurement-only, `-c <id>`,
 [references/cli-flags.md](references/cli-flags.md) and Scout seating below.
 Free text after flags = Frame question. Always record **expanded** knobs.
 When `-i` / `-result compact`: Short advice first. When `+human`: after
-consensus print **Ke zvážení**, stop, wait for reply, then continue.
-Binary: `schvaluji` / `neschvaluji`. Scale: `-human-scale` (optional `-q N`)
+consensus print **For you to consider**, stop, wait for reply, then continue.
+Binary: `approve` / `reject`. Scale: `-human-scale` (optional `-q N`)
 asks several 1-10 items (detail: [references/human-gate.md](references/human-gate.md)).
 
 **Model knobs (policy / honesty, not host spawn):**
@@ -523,8 +520,8 @@ signals when relevant, and a harm block when measured changes are in scope.
 When the artefact happens to be an Agent Skill (not the default spine):
 
 1. Run mode **Full council** or **Adversarial pair** against the skill folder
-   (multi-member). Solo oponentura → sibling `authoring-skills` Audit when
-   present (else soft-fail / N/A; council still valid for multi-member rada).
+   (multi-member). Solo single-reviewer audit → sibling `authoring-skills` Audit when
+   present (else soft-fail / N/A; council still valid for multi-member panels).
 2. Align findings with smells / progressive disclosure / portable skill gates
    without pasting sibling body (if sibling present).
 3. Before proposing body growth: require an eval gap. Councils must not invent
@@ -636,7 +633,7 @@ Treat lift as **measured**, not assumed.
 - [ ] Scout field is this decision-package line everywhere it is copied: `Scout: seated | N/A; evidence pack: attached | insufficient | N/A` (this package, output-template, protocol Frame/handoff, cli-flags record). Seated only on +web / +src or a verbatim quoted open-web ask (-no-web wins; Measurement-only N/A; no Stake auto-seat); outside members=N and Models actual; source-independence ledger bullet when seated. Sibling `multi-source-web-analysis/` is a soft-tip only (its own measured Claim; no body paste; soft-fail / N/A if absent; never the only next step)
 - [ ] Anonymized labels; peer order shuffled per reviewer
 - [ ] Challenge ledger attached (≥3 bullets with evidence paths, ≥1 P0/P1, or challenge: exhausted); ledger owner = Skeptic/Red or Chair fallback; Must-challenge rules met; missing ledger fails approve gates
-- [ ] Contested ship tested (Stake high / safety≠none / ≥2 approve-class dissent / user oponentura on ship) or marked uncontested
+- [ ] Contested ship tested (Stake high / safety≠none / ≥2 approve-class dissent / user asked for a review panel on ship) or marked uncontested
 - [ ] Early-stop eligibility checked (deep always ineligible; standard+contested ship: ineligible or red-team sidecar)
 - [ ] Agreement early-stop applied or cross-validation completed (early-stop only if eligible; ledger ≥3 or exhausted)
 - [ ] Keep-list + P0/P1/P2 emitted; ADD preferred; dissent recorded if real

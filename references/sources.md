@@ -1,7 +1,7 @@
 # Sources
 
-Primary references used to design this skill. Prefer measured protocols and
-clear engineering write-ups over folklore prompts.
+Where the protocol comes from. Measured papers and clear engineering write-ups
+beat folklore prompts.
 
 ## Multi-agent deliberation
 
@@ -83,4 +83,4 @@ clear engineering write-ups over folklore prompts.
 | Paired skill measurement | SkillsBench, SWE-Skills-Bench |
 | Harm gate + install framing | HarmfulSkillBench, Skills in the Wild |
 | Keep-list / ADD bias | Portable ADD/keep-list audit practice (optional sibling authoring-skills if present) |
-| Publish honesty / prior art | This file + README Prior art section |
+| Honesty / prior art | This file + README |

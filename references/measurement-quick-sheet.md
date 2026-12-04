@@ -1,16 +1,18 @@
 # Measurement quick sheet
 
-Use in **Measurement-only** mode and in **Full** before skill package edits.
-Research / Adversarial without skill ship: harm one-liner or N/A is enough.
-Measurement depth follows Effort (`none` | `harm` | `paired`).
+What to record when you are proving lift, not only arguing.
 
-Primary detail: [measurement-metrics.md](measurement-metrics.md).
+Use in **Measurement-only** mode and in **Full** before skill package edits.
+Research / Adversarial without a measured ship: a harm one-liner or N/A is
+enough. Depth follows Effort (`none` | `harm` | `paired`).
+
+Detail: [measurement-metrics.md](measurement-metrics.md).
 
 ## Signals
 
 | Signal | How |
 |--------|-----|
-| Skill lift | Matched paired with/without on the **same** stack/harness; report Absolute Δ and normalized gain when headroom matters; prefer **n≥3** replicates per cell ([re-measure.md](re-measure.md)) |
+| Skill lift | Matched paired with/without on the **same** stack/harness; report Absolute Δ and normalized gain when headroom matters; prefer **n≥3** replicates per cell |
 | Council quality | Inter-member agreement, residual dissent count, rubric median |
 | Efficiency | **tokens_in / tokens_out** and **latency_ms** (or wall time) per arm; abort if over budget |
 | EXIT ablation | For EXIT cells: Vanilla = skill **minus** EXIT block, not "EXIT absent" instruction theater |
