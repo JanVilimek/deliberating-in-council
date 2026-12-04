@@ -46,15 +46,10 @@ non-deliberation workflow:
   Audit if present (not this council skill).
 - Multi-member council / deliberation on **any** task → this skill
   (runs even when sibling is absent).
-- Shortening text → `tldr-summary/` **if present** (soft-fail / N/A if absent;
-  do not require that sibling to run a council).
-- Capturing raw know-how dumps → `know-how-dump/` **if present** (soft-fail /
-  N/A if absent; do not require that sibling to run a council).
 - Comparing several public web articles as the whole task, with no
-  deliberation → sibling `multi-source-web-analysis/` **if present**. That
-  package carries its own measured public-ready Claim. Soft-fail / N/A if
-  the folder is absent. Do not paste its body. A council Scout is not a
-  substitute for that skill.
+  deliberation → sibling `multi-source-web-analysis/` **if present**. Soft-fail
+  / N/A if the folder is absent. Do not paste its body. A council Scout is not
+  a substitute for that skill.
 
 This skill owns **multi-member deliberation structure and council measurement**
 for any contested task. It is not a skill-authoring router; handoff is a
