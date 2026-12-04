@@ -1,89 +1,74 @@
 # deliberating-in-council
 
-Agent Skill for structured multi-agent deliberation: independent passes,
-cross-validation, ranked consensus, and a skill-agnostic decision package.
+One confident answer from a single pass feels fast. It also hides the fight
+you needed to see.
+
+This skill runs a real council: seats answer blind, then challenge each other,
+then you get a decision you can hand to Monday - keep-list, ranked fixes,
+dissent left on the record. Not a vibe check. Not five personas agreeing with
+themselves in one reply.
+
+Use it when the call is expensive: ship or wait, redesign or patch, migrate or
+don't. Skip it for typos and one-owner facts.
 
 ## Install
 
-1. Copy this folder into your Agent Skills directory.
-2. Keep the folder name aligned with frontmatter `name`: `deliberating-in-council`.
-3. Open `SKILL.md`, pick Mode and Effort, then run the protocol.
+Drop this folder into your Agent Skills directory. Folder name must match
+`deliberating-in-council`. Open `SKILL.md` and go.
 
-## Modes
+## How to call it
 
-| Mode | When to use |
-|------|-------------|
-| **full** (`-f`) | High-stakes ship, multi-member review panel, conflicting advice |
-| **adversarial** (`-a`) | Stress-test one claim, PR, plan, or change (Proposer + Red) |
-| **research** (`-R`) | Survey options, synthesize evidence, design an approach |
-| **measurement-only** (`-M`) | Prove whether a change helped (paired vanilla vs treated; no roleplay seats) |
-
-## Effort
-
-| Effort | Flag | Notes |
-|--------|------|--------|
-| light | `-e light` | Minimum seats; early-stop allowed when eligible |
-| standard | `-e standard` | Default |
-| deep | `-e deep` | Heavier seating; early-stop forbidden |
-
-High-stakes or safety-critical work: prefer `standard` or `deep`.
-
-## Knobs (compact flags)
-
-Full table: [`references/cli-flags.md`](references/cli-flags.md).
-
-```text
-/deliberating-in-council +inn +human -f -s 5 -r 10 -m same -e deep -measure -i -result compact
-
-Should we ship this change on Monday?
-```
-
-| Flag | Meaning |
-|------|---------|
-| `-f` / `-a` / `-R` / `-M` | Mode (full / adversarial / research / measurement-only) |
-| `-e light\|standard\|deep` | Effort |
-| `-s N` (or `-n N`) | Member / seat count |
-| `-r N` | Cross-validation rounds |
-| `-m same\|auto\|diverse` | Model policy (`same` = fairness across seats) |
-| `-c <id>` | Shared opaque council model id when using `same` |
-| `-measure` / `-harm` / `-no-measure` | Measurement depth |
-| `-full-rounds N` | Cap on approve-with-fixes re-entry (default 2) |
-| `+inn` | Seat Innovator (option expansion / redesign Frames) |
-| `+human` | Pause for human consider gate after consensus |
-| `+web` / `+src` | Seat Scout for one open-web evidence pack |
-| `-no-web` | Force Scout off |
-| `-i` | Short advice block first |
-| `-result compact` | Short printed handoff (gates still apply internally) |
-
-Free text after flags is the Frame question.
-
-## Suggested usage
-
-**Ship / review panel (default path)**
+Natural language works (`council`, `deliberation`, `panel review`). Flags give
+you dials when you already know the shape of the fight:
 
 ```text
 /deliberating-in-council -f -e standard -m same -i -result compact
 
-Review this plan and say whether we can ship.
+Can we ship this plan on Monday?
 ```
 
-**Redesign / option space**
+| You want | Try |
+|----------|-----|
+| Full ship review | `-f` (full) |
+| Tear one claim apart | `-a` (adversarial) |
+| Map the option space | `-R` (research), add `+inn` if you want options invented |
+| Prove a change helped | `-M -measure` (paired eval, no theater seats) |
+| Heavier / lighter | `-e deep` or `-e light` (default `standard`) |
+| Fair seats, same model | `-m same` |
+| More / fewer people | `-s 4` |
+| Short answer up front | `-i` and/or `-result compact` |
+| You approve before action | `+human` |
+| One web evidence pack first | `+web` |
+
+Full flag sheet: [`references/cli-flags.md`](references/cli-flags.md).
+
+## Recipes
+
+**Ship call**
 
 ```text
-/deliberating-in-council -f -e deep +inn -s 4 -m auto -i
+/deliberating-in-council -f -e standard -m same -i -result compact
 
-Propose 2-4 architecture options for X and pick a Monday path.
+Review this plan. Ship, fix-then-ship, or stop?
 ```
 
-**Stress-test one claim**
+**Options before you lock a design**
+
+```text
+/deliberating-in-council -f -e deep +inn -s 4 -i
+
+Give me 2-4 real options for X and a Monday path.
+```
+
+**Red team**
 
 ```text
 /deliberating-in-council -a -e standard -i
 
-Red-team this migration plan: what kills it?
+What breaks this migration if we are wrong?
 ```
 
-**Research panel**
+**Research with the open web**
 
 ```text
 /deliberating-in-council -R -e standard +web -i
@@ -91,41 +76,29 @@ Red-team this migration plan: what kills it?
 What approaches exist for Y, and what should we try first?
 ```
 
-**Prove a change helped**
-
-```text
-/deliberating-in-council -M -measure
-
-Paired eval: does loading this skill improve outcomes on these scenarios?
-```
-
-**Human gate before acting**
+**Pause for a human**
 
 ```text
 /deliberating-in-council -f +human -i -result compact
 
-Recommend whether to merge; stop for my approve / reject.
+Recommend merge or not. Stop for my approve / reject.
 ```
 
-You can also ask in natural language (`council`, `deliberation`,
-`multi-agent review`, `panel`) without flags - the skill picks Mode and Effort
-from the Frame.
+## What lands on your desk
 
-## What you get
+A **decision package**: verdict, what to keep, P0/P1/P2, challenge ledger (or
+an honest "nothing left to attack"), dissent, and one concrete Monday row -
+who does what, where, done when, first action today.
 
-Every run ends with a **decision package**: verdict, keep-list, ranked
-P0/P1/P2, challenge ledger (or exhausted), dissent, and at least one Monday
-next-step row (Who / Does what / Path / Done when / First action today).
+Detail files under `references/` load only when the mode needs them.
 
-Protocol detail loads from `references/` only as the mode matrix directs.
+## Honesty note
 
-## Prior art
-
-Builds on known multi-agent patterns (MoA, debate, CollabEval, LLM Council).
-See `references/sources.md`. This package's contribution is the gated Mode ×
-Effort protocol, decision package, and measurement-only path - not the idea of
-a council itself.
+Council patterns are not new (MoA, debate, CollabEval, LLM Council - see
+`references/sources.md`). What you are installing is the gated protocol:
+modes, effort, fail-closed ship rules, and a handoff built for the next
+person who has to act.
 
 ## License
 
-MIT - see `LICENSE`. Author: Jan Vilímek.
+MIT. Author: Jan Vilímek.
