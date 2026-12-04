@@ -13,7 +13,7 @@ cross-validation, ranked consensus, and a skill-agnostic decision package.
 
 | Mode | When to use |
 |------|-------------|
-| **full** (`-f`) | High-stakes ship, multi-member oponentura, conflicting advice |
+| **full** (`-f`) | High-stakes ship, multi-member review panel, conflicting advice |
 | **adversarial** (`-a`) | Stress-test one claim, PR, plan, or change (Proposer + Red) |
 | **research** (`-R`) | Survey options, synthesize evidence, design an approach |
 | **measurement-only** (`-M`) | Prove whether a change helped (paired vanilla vs treated; no roleplay seats) |
@@ -59,7 +59,7 @@ Free text after flags is the Frame question.
 
 ## Suggested usage
 
-**Ship / oponentura (default path)**
+**Ship / review panel (default path)**
 
 ```text
 /deliberating-in-council -f -e standard -m same -i -result compact
@@ -104,11 +104,12 @@ Paired eval: does loading this skill improve outcomes on these scenarios?
 ```text
 /deliberating-in-council -f +human -i -result compact
 
-Recommend whether to merge; stop for my schvaluji / neschvaluji.
+Recommend whether to merge; stop for my approve / reject.
 ```
 
-You can also ask in natural language (`rada`, `oponentura`, `deliberace`,
-`council`) without flags - the skill picks Mode and Effort from the Frame.
+You can also ask in natural language (`council`, `deliberation`,
+`multi-agent review`, `panel`) without flags - the skill picks Mode and Effort
+from the Frame.
 
 ## What you get
 
