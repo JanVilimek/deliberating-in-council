@@ -32,9 +32,6 @@ Detail: [measurement-metrics.md](measurement-metrics.md).
 - EXIT Vanilla: skill minus EXIT block | instruction-theater (disallowed for decisive EXIT Δ)
 ```
 
-Detail:
-[re-measure.md](re-measure.md).
-
 **Absolute Δ N/A discipline:** for non-measured packaging-only ships (docs,
 credit, hygiene, pointer moves with no paired protocol-behaviour change),
 record Absolute Δ as **N/A**. That N/A is not public-ready proof. Bare
