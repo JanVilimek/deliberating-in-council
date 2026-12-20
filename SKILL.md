@@ -20,14 +20,10 @@ person or org. Default protocol: **independent first, then cross-validate, then
 ranked consensus** (ADD over delete; always emit a keep-list).
 
 **Hard rules (universal):**
-1. Dash ban (package-maintainer scope): No em dash (U+2014) or en dash
-   (U+2013) in edits to *this* skill package text. Prefer ASCII hyphen `-` or
-   rephrase. Do not impose this as law on all consumer artefacts unless the
-   consumer chooses the same rule.
-2. Vendor-neutral skill text. No IDE/agent product brand names.
-3. Prefer ADD/refine over delete. Never propose ripping working sections without
+1. Vendor-neutral skill text. No IDE/agent product brand names.
+2. Prefer ADD/refine over delete. Never propose ripping working sections without
    cause. Always output a **keep-list**.
-4. Decision package is a skill-agnostic handoff for whoever executes next
+3. Decision package is a skill-agnostic handoff for whoever executes next
    (human or agent). Do **not** hard-wire handoff to a specific skill.
 
 **Optional specialization tip (sibling if present):** If the artefact is a skill

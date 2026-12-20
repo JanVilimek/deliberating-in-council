@@ -81,9 +81,7 @@ Write a one-screen brief:
 - **Question** (single decision, review, plan, or audit target).
 - **Artefacts** (paths, diffs, docs, packages - any contested target).
 - **Constraints** (vendor-neutral; consumer/org git identity by default.
-  Dash ban applies to package-maintainer edits of this skill text - not imposed
-  on all consumer artefacts unless chosen. Do not put a fixed author email here
-  as consumer identity).
+  Do not put a fixed author email here as consumer identity).
 - **Effort + knobs** (record for the decision package), including launch-first
   `members=N`, model policy (`models=`), optional opaque `council_model`
   (shared id when same / same-fallback), and **Models actual**. Apply

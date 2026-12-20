@@ -36,7 +36,7 @@ with Decision gates in SKILL.md, Decision gates win.
 - [ ] Defer (if any): exit criteria present (what unlocks / who / by when)
 - [ ] Frontmatter validate if SKILL.md changed (script or manual) - optional / soft-fail / N/A if sibling or script absent
 - [ ] No secrets in skill files
-- [ ] No vendor brands; dash ban applies to package-maintainer edits of this skill text (not imposed on all consumer artefacts unless chosen)
+- [ ] No vendor brands
 - [ ] If committing: author Jan only; no Co-authored-by; no collaborator
 - [ ] Stage/commit/push only per user request and local policy
 ```
