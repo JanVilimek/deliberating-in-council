@@ -5,7 +5,7 @@ description: >-
   consensus) for high-stakes contested work. Use when the user asks for a council,
   deliberation, multi-agent review, triangulation, Delphi-like rounds, oponentura rady,
   rada agentu, deliberace, panel oponentury, measuring whether a change helped, or
-  invokes /deliberating-in-council. Not for solo single-reviewer audits of one skill
+  invokes /deliberating-in-council or +inn. Not for solo single-reviewer audits of one skill
   package - those stay in sibling authoring-skills Audit when that sibling is present
   and the artefact is a skill; if the sibling is absent, this council still runs.
 license: MIT
@@ -110,9 +110,9 @@ user waiver in the decision package.
 
 **Compact flags (preferred chat launch):** expand CLI-shaped tokens via
 [references/cli-flags.md](references/cli-flags.md) into knobs before Triage.
-Record the expanded knobs. `+human` prints **Ke zvážení** and stops for a
-reply. `-no-web` beats `+web`. Example: `/deliberating-in-council` is Full,
-standard, `models=auto`.
+Record the expanded knobs. `+inn` seats Innovator. `+human` prints
+**Ke zvážení** and stops for a reply. `-no-web` beats `+web`. Example:
+`/deliberating-in-council +inn` is Full, standard, Innovator seated.
 
 **Model knobs (policy / honesty, not host spawn):**
 
