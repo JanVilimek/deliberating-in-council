@@ -29,7 +29,6 @@ Should we build this, buy it, or leave it?
 | Full council | `-f` |
 | Tear one claim apart | `-a` |
 | Map options | `-R` |
-| Invent options | `+inn` |
 | Check whether a change helped | `-M` |
 | Heavier or lighter | `-e deep` or `-e light` |
 | Same model for every seat | `-m same` |
@@ -37,6 +36,7 @@ Should we build this, buy it, or leave it?
 | Short answer first | `-i` and `-result compact` |
 | You approve before action | `+human` |
 | One web pack first | `+web` |
+| Invent options | `+inn` |
 
 Full flag sheet: [`references/cli-flags.md`](references/cli-flags.md).
 
