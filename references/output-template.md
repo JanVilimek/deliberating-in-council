@@ -1,7 +1,7 @@
 # Council report template
 
-Paste into the final report. In Measurement-only, skip Independent /
-Cross-validation and put the metrics sheet there instead.
+Copy into the final report. Omit Independent / Cross-validation sections when
+mode is Measurement-only (replace with the metrics sheet).
 
 ```markdown
 # Council report: <topic>
@@ -128,8 +128,5 @@ Cross-validation and put the metrics sheet there instead.
 - Optional tip: if artefact is a skill package and sibling authoring-skills is
   present and user wants edits applied, they may use it - never required
   (tip only; not sole next step; soft-fail / N/A if sibling absent)
-- Authorship (if staging): executing user / org git identity (consumer default);
-  stage/commit per user request. Package credit ≠ consumer identity. Upstream
-  - do not paste a fixed author
-  email here as consumer default
+- Authorship (if staging): executing user / org git identity. Do not add a co-author.
 ```

@@ -49,14 +49,12 @@ harness, and scenario set. Do not compare across different stacks.
 Practical local sketch (when full benches are unavailable):
 1. Write **3+** concrete scenarios with expected behaviours (rubric, not exact
    string match).
-2. Prefer **n≥3** sealed replicates per scenario × arm on the **same** stack
-   Prefer n≥3 replicates per cell.
+2. Prefer **n≥3** sealed replicates per scenario × arm on the **same** stack.
 3. Vanilla without the change; treated with the change in a **fresh** session.
-   For EXIT-style cells: vanilla must omit the EXIT block without telling
-   the arm that EXIT features are absent (no prompt theater).
+   Compare the real procedure. Do not tell the baseline that the change is absent.
 4. Report pass/fail per scenario + Absolute Δ (+ mean/stdev across replicates
    when n>1) + **tokens** + **latency** + qualitative notes.
-5. Cross-check cells that share a failure class (e.g. EmptySkeptic s3 vs s14).
+5. Cross-check scenarios that share a failure class.
 6. Optionally assign Golden / Ineffective / Harmful under an explicit protocol
    (do not invent labels without a rule). Optional weaker-stack re-run for
    ceiling / cost checks (separate Absolute Δ table; do not mix stacks).
@@ -84,7 +82,6 @@ Council rule: any member may cast a **blocking** P0 on harm. Chair cannot
 override a harm block without user confirmation.
 
 ## Eval sketch template
-
 
 ```markdown
 ## Eval sketch: <skill or change>

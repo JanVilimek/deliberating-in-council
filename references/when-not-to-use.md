@@ -1,7 +1,5 @@
 # When not to use a council
 
-Save the ceremony for decisions that can hurt if you are wrong.
-
 ## Contents
 - Hard skips
 - Prefer a lighter mode
@@ -29,8 +27,8 @@ Do **not** run a council when:
 | Survey literature / options | **Research panel** (3 roles max) |
 | Clear owner + uncontested execution | Single-pass answer; skip council |
 | Skill Create/Improve without contested quality | Solo sibling `authoring-skills` path (tip if present) |
-| Audit smells / solo audit on a small skill | Solo Audit from sibling `authoring-skills` (tip if present) |
-| Multi-member review panel (any topic) | Stay on **this** skill (Full or Adversarial) |
+| Audit smells / solo oponentura on a small skill | Solo Audit from sibling `authoring-skills` (tip if present) |
+| Multi-member rada / panel oponentury (any topic) | Stay on **this** skill (Full or Adversarial) |
 
 Upgrade to **full council** only when stakes, conflict, or ship risk justify it.
 
@@ -42,9 +40,9 @@ non-deliberation workflow:
 - Authoring, migrating, or smell-auditing a skill package without multi-agent
   deliberation → sibling `authoring-skills/` if present (optional tip, not the
   council spine; soft-fail / N/A if absent).
-- Solo single-reviewer skill audit → sibling `authoring-skills`
+- Solo skill oponentura / single-reviewer audit → sibling `authoring-skills`
   Audit if present (not this council skill).
-- Multi-member council / deliberation on **any** task → this skill
+- Multi-member council / rada / deliberace on **any** task → this skill
   (runs even when sibling is absent).
 - Comparing several public web articles as the whole task, with no
   deliberation → sibling `multi-source-web-analysis/` **if present**. Soft-fail

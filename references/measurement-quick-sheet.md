@@ -1,13 +1,10 @@
 # Measurement quick sheet
 
-What to record when you are proving lift, not only arguing.
-
 Use in **Measurement-only** mode and in **Full** before skill package edits.
-Research / Adversarial without a measured ship: a harm one-liner or N/A is
-enough. Depth follows Effort (`none` | `harm` | `paired`).
+Research / Adversarial without skill ship: harm one-liner or N/A is enough.
+Measurement depth follows Effort (`none` | `harm` | `paired`).
 
-Detail: [measurement-metrics.md](measurement-metrics.md).
-
+Primary detail: [measurement-metrics.md](measurement-metrics.md).
 ## Signals
 
 | Signal | How |
@@ -15,7 +12,7 @@ Detail: [measurement-metrics.md](measurement-metrics.md).
 | Skill lift | Matched paired with/without on the **same** stack/harness; report Absolute Δ and normalized gain when headroom matters; prefer **n≥3** replicates per cell |
 | Council quality | Inter-member agreement, residual dissent count, rubric median |
 | Efficiency | **tokens_in / tokens_out** and **latency_ms** (or wall time) per arm; abort if over budget |
-| EXIT ablation | For EXIT cells: Vanilla = skill **minus** EXIT block, not "EXIT absent" instruction theater |
+| Ablation | Compare the real procedure. Do not tell the baseline that the change is absent |
 | Quality smells (skills) | When the artefact is a skill: count smells **before → after** (optional tip: sibling `authoring-skills` smells if present) |
 | Non-skill lift (example) | Paired A/B on a plan doc (with vs without council P0 list) scored by rubric cells |
 | Harm | Taxonomy pass + blocking P0; note install-framing risk (HarmfulSkillBench) |
@@ -29,7 +26,6 @@ Detail: [measurement-metrics.md](measurement-metrics.md).
 - Smell before → after: <n → n>
 - Harm block: clear | flagged (<id>) | N/A
 - Decision: ship | revise | abandon
-- EXIT Vanilla: skill minus EXIT block | instruction-theater (disallowed for decisive EXIT Δ)
 ```
 
 **Absolute Δ N/A discipline:** for non-measured packaging-only ships (docs,
